@@ -72,6 +72,22 @@ $env:FLASK_SECRET_KEY = "una-clave-larga-y-segura"
 python app.py
 ```
 
+## Version portable (un solo usuario, sin servidor)
+
+Para que una sola persona la use en su PC sin instalar nada:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\crear_portable.ps1
+```
+
+Genera `dist\Vacaciones` y `dist\Vacaciones.zip` con un Python portable, Flask,
+waitress y la aplicacion (sin datos). En el PC de destino basta con descomprimir
+y hacer doble clic en `Abrir vacaciones.bat`: se abre el navegador en
+`http://127.0.0.1:5050`, solo accesible desde ese PC. Cada dia se guarda una
+copia de `vacaciones.db` en `copias` (y en `COPIA_EXTRA` si se configura en el
+`.bat`). Para actualizar, sustituir la carpeta `app` conservando
+`app\vacaciones.db`.
+
 ## Uso en una empresa
 
 Para que varios jefes puedan utilizar la aplicacion, debe instalarse en un

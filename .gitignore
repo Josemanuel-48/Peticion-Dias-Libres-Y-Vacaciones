@@ -20,3 +20,12 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Entorno virtual creado en la raiz
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+
+# Carpeta portable generada
+dist/

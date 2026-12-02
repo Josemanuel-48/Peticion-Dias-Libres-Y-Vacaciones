@@ -258,5 +258,6 @@ def borrar_peticion(peticion_id):
 
 
 if __name__ == "__main__":
-    # Permite iniciar el servidor de desarrollo ejecutando directamente este archivo.
-    app.run(debug=True)
+    # Servidor de desarrollo, solo en este PC. El modo debug permite ejecutar
+    # codigo desde el navegador, asi que solo se activa con FLASK_DEBUG=1.
+    app.run(host="127.0.0.1", debug=os.environ.get("FLASK_DEBUG") == "1")
